@@ -29,8 +29,9 @@ public class CodeGeneratorActivity extends AppCompatActivity {
     private View progress;
     private LinearLayout styleOptions;
     private CodeType type;
-    private QrStyle qrStyle = QrStyle.CLASSIC;
-    private BarcodeStyle barcodeStyle = BarcodeStyle.CLASSIC;
+    // 默认风格：二维码用圆润点阵，条码用柔角现代。
+    private QrStyle qrStyle = QrStyle.DOTS;
+    private BarcodeStyle barcodeStyle = BarcodeStyle.SOFT;
     private String barcodeFormat = "CODE128";
     private String content;
     private int generation;

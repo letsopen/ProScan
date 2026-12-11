@@ -273,7 +273,7 @@ ProScan/
 | 项目 | 值 |
 |---|---|
 | versionName | **3.1** |
-| versionCode | **37** |
+| versionCode | **38** |
 | applicationId | `io.github.letsopen.proscan` |
 
 > 维护约定：每次完成需求后 `versionCode` 递增；`versionName` 仅在明确指定时修改。
