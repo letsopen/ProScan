@@ -93,3 +93,6 @@ lint/tmp/
 *.bak
 *.tmp
 *~ app/build/
+
+# Release 产物
+dist/

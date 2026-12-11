@@ -215,6 +215,15 @@ Release（签名信息通过环境变量或 Gradle 属性传入，避免密码�
 - Debug：`app/build/outputs/apk/debug/app-debug.apk`
 - Release：`app/build/outputs/apk/release/app-release.apk`
 
+### 一键发布
+
+```bash
+PROSCAN_STORE_PASSWORD=*** PROSCAN_KEY_ALIAS=*** GITHUB_TOKEN=*** ./scripts/release.sh
+```
+
+脚本会自动构建签名 APK、校验版本号与签名、重命名为 `dist/Pro.Scan.<versionName>.apk`、计算 SHA-256，
+并在设置 `GITHUB_TOKEN` 时创建对应 Tag 的 GitHub Release 上传 APK。
+
 ### 测试
 
 ```bash
@@ -273,11 +282,11 @@ ProScan/
 
 | 项目 | 值 |
 |---|---|
-| versionName | **3.1** |
-| versionCode | **38** |
+| versionName | **3.2** |
+| versionCode | **40** |
 | applicationId | `io.github.letsopen.proscan` |
 
-> 维护约定：每次完成需求后 `versionCode` 递增；`versionName` 仅在明确指定时修改。
+> 维护约定：每次完成需求后 `versionCode` 递增；涉及版本升级的需求同时递增 `versionName`。发布由 `scripts/release.sh` 自动完成构建、重命名与 GitHub Release 上传。
 
 ---
 
