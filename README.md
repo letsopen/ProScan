@@ -282,8 +282,8 @@ ProScan/
 
 | 项目 | 值 |
 |---|---|
-| versionName | **3.4** |
-| versionCode | **42** |
+| versionName | **3.5** |
+| versionCode | **43** |
 | applicationId | `io.github.letsopen.proscan` |
 
 > 维护约定：每次完成需求后 `versionCode` 递增；涉及版本升级的需求同时递增 `versionName`。发布由 `scripts/release.sh` 自动完成构建、重命名与 GitHub Release 上传。

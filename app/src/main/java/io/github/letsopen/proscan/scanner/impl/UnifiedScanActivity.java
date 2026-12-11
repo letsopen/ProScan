@@ -566,7 +566,7 @@ public class UnifiedScanActivity extends AppCompatActivity {
     private void showEngineOptions() {
         if (readingPhoto || successEmitted) return;
         active = false;
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        BottomSheetDialog dialog = new BottomSheetDialog(this, R.style.ThemeOverlay_ProScan_BottomSheet_Dark);
         View content = getLayoutInflater().inflate(R.layout.bottom_sheet_scanner_options, null);
         dialog.setContentView(content);
         RecyclerView list = content.findViewById(R.id.scanner_options);
@@ -758,7 +758,12 @@ public class UnifiedScanActivity extends AppCompatActivity {
         });
         dialog.setOnShowListener(d -> {
             android.view.Window window = dialog.getWindow();
-            if (window != null) WindowCompat.setDecorFitsSystemWindows(window, false);
+            if (window != null) {
+                WindowCompat.setDecorFitsSystemWindows(window, false);
+                // 窗口本身透明，圆角与底色只由弹层容器提供，杜绝外露的直角底。
+                window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(
+                        android.graphics.Color.TRANSPARENT));
+            }
             ViewCompat.requestApplyInsets(content);
         });
     }

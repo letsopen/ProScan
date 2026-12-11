@@ -30,6 +30,17 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.ProScan.BottomSheet</item>
         <item name="backgroundTint">@color/surface_card</item>
     </style>
+    <!-- 深色弹层：容器自身即深色 24dp 圆角，避免与内容背景两层圆角错位露出白角 -->
+    <style name="ThemeOverlay.ProScan.BottomSheet.Dark" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.ProScan.BottomSheet.Dark</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/transparent</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+    <style name="Widget.ProScan.BottomSheet.Dark" parent="Widget.MaterialComponents.BottomSheet">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.ProScan.BottomSheet</item>
+        <item name="backgroundTint">@color/camera_sheet</item>
+    </style>
     <style name="ShapeAppearance.ProScan.BottomSheet" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">24dp</item>
