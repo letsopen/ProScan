@@ -9,8 +9,8 @@ android {
         applicationId = "io.github.letsopen.proscan"
         minSdkVersion 30  // 最低支持 Android 11
         targetSdkVersion 34
-        versionCode 40
-        versionName "3.2"  // 版本更新
+        versionCode 41
+        versionName "3.3"  // 版本更新
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
         }

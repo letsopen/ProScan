@@ -26,7 +26,7 @@ import com.google.zxing.BarcodeFormat;
 @Config(sdk = 34)
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 public class StyledCodeRendererTest {
-    /** 竖向条码的条纹是横向的，模拟支持旋转的扫描器：先旋转 90° 再解码。 */
+    /** 纵向版式是整张卡片逆时针旋转 90°，这里逆向转回并解码，验证条码与文字未变形。 */
     private String decodeRotated(Bitmap bitmap, BarcodeFormat expected) throws Exception {
         android.graphics.Matrix matrix = new android.graphics.Matrix();
         matrix.postRotate(90);
