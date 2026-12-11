@@ -55,7 +55,10 @@ public class CodeGeneratorActivity extends AppCompatActivity {
         findViewById(R.id.button_save_image).setOnClickListener(v -> export(true));
         findViewById(R.id.button_share_image).setOnClickListener(v -> export(false));
         if (type == CodeType.QR) createQrStyles();
-        else createBarcodeStyles();
+        else {
+            createBarcodeStyles();
+            applyBarcodePreviewSize();
+        }
         updateFormatButtons();
         regenerate();
         View header = findViewById(R.id.generator_header);
@@ -67,6 +70,16 @@ public class CodeGeneratorActivity extends AppCompatActivity {
             scroll.setPadding(scroll.getPaddingLeft(), scroll.getPaddingTop(), scroll.getPaddingRight(), 32 + bars.bottom);
             return insets;
         });
+    }
+
+    /** 纵向条码让预览尽量占据可用竖向空间；二维码保持原尺寸。 */
+    private void applyBarcodePreviewSize() {
+        int screenHeight = getResources().getDisplayMetrics().heightPixels;
+        int target = Math.round(screenHeight * 0.52f);
+        int minHeight = Math.round(360 * getResources().getDisplayMetrics().density);
+        android.view.ViewGroup.LayoutParams params = preview.getLayoutParams();
+        params.height = Math.max(minHeight, target);
+        preview.setLayoutParams(params);
     }
 
     private void createQrStyles() {
@@ -137,8 +150,9 @@ public class CodeGeneratorActivity extends AppCompatActivity {
                 if (type == CodeType.QR) {
                     result = StyledQrRenderer.render(CodeMatrixEncoder.encodeQr(content), config, CodeStyleConfig.QR_EXPORT_SIZE);
                 } else {
-                    result = StyledBarcodeRenderer.render(CodeMatrixEncoder.encodeBarcode(content, barcodeFormat),
-                            config, CodeStyleConfig.BARCODE_EXPORT_WIDTH, CodeStyleConfig.BARCODE_EXPORT_HEIGHT, content);
+                    // 条码纵向版式：模块序列沿屏幕长边，条纹更长、模块更厚，便于扫码。
+                    result = StyledBarcodeRenderer.renderVertical(CodeMatrixEncoder.encodeBarcode(content, barcodeFormat),
+                            config, CodeStyleConfig.BARCODE_VERTICAL_WIDTH, CodeStyleConfig.BARCODE_VERTICAL_HEIGHT, content);
                 }
             } catch (Exception e) {
                 error = type == CodeType.BARCODE

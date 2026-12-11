@@ -26,6 +26,18 @@ import com.google.zxing.BarcodeFormat;
 @Config(sdk = 34)
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 public class StyledCodeRendererTest {
+    /** 竖向条码的条纹是横向的，模拟支持旋转的扫描器：先旋转 90° 再解码。 */
+    private String decodeRotated(Bitmap bitmap, BarcodeFormat expected) throws Exception {
+        android.graphics.Matrix matrix = new android.graphics.Matrix();
+        matrix.postRotate(90);
+        Bitmap rotated = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+        try {
+            return decode(rotated, expected);
+        } finally {
+            rotated.recycle();
+        }
+    }
+
     private String decode(Bitmap bitmap, BarcodeFormat expected) throws Exception {
         assertFalse(bitmap.hasAlpha());
         int[] pixels = new int[bitmap.getWidth() * bitmap.getHeight()];
@@ -86,6 +98,46 @@ public class StyledCodeRendererTest {
         assertEquals(content, decode(bitmap, BarcodeFormat.CODE_128));
         bitmap.recycle();
         }
+    }
+
+    @Test
+    public void allVerticalBarcodeStylesRoundTrip() throws Exception {
+        String ean = "590123412345";
+        for (BarcodeStyle style : BarcodeStyle.values()) {
+            Bitmap bitmap = StyledBarcodeRenderer.renderVertical(
+                    CodeMatrixEncoder.encodeBarcode(ean, "EAN13"),
+                    CodeStyleConfig.barcode(style, "EAN13"),
+                    CodeStyleConfig.BARCODE_VERTICAL_WIDTH, CodeStyleConfig.BARCODE_VERTICAL_HEIGHT, ean);
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100,
+                    new java.io.FileOutputStream("/opt/projects/ProScan/build/ui-preview/barcode-vertical-" + style.name() + ".png"));
+            assertEquals("5901234123457", decodeRotated(bitmap, BarcodeFormat.EAN_13));
+            bitmap.recycle();
+        }
+    }
+
+    @Test
+    public void verticalCode128RoundTrip() throws Exception {
+        for (String content : new String[]{"PROSCAN-2026", "https://git.io/ProScan"}) {
+            Bitmap bitmap = StyledBarcodeRenderer.renderVertical(
+                    CodeMatrixEncoder.encodeBarcode(content, "CODE128"),
+                    CodeStyleConfig.barcode(BarcodeStyle.SOFT, "CODE128"),
+                    CodeStyleConfig.BARCODE_VERTICAL_WIDTH, CodeStyleConfig.BARCODE_VERTICAL_HEIGHT, content);
+            assertEquals(content, decodeRotated(bitmap, BarcodeFormat.CODE_128));
+            bitmap.recycle();
+        }
+    }
+
+    @Test
+    public void verticalMaxLengthCode128RoundTrip() throws Exception {
+        StringBuilder text = new StringBuilder();
+        while (text.length() < BarcodeInputValidator.CODE128_MAX_LENGTH) text.append("PS2026");
+        String content = text.substring(0, BarcodeInputValidator.CODE128_MAX_LENGTH);
+        Bitmap bitmap = StyledBarcodeRenderer.renderVertical(
+                CodeMatrixEncoder.encodeBarcode(content, "CODE128"),
+                CodeStyleConfig.barcode(BarcodeStyle.CLASSIC, "CODE128"),
+                CodeStyleConfig.BARCODE_VERTICAL_WIDTH, CodeStyleConfig.BARCODE_VERTICAL_HEIGHT, content);
+        assertEquals(content, decodeRotated(bitmap, BarcodeFormat.CODE_128));
+        bitmap.recycle();
     }
 
     @Test
