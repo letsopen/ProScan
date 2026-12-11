@@ -96,3 +96,6 @@ lint/tmp/
 
 # Release 产物
 dist/
+
+# 本地发布凭据（勿提交）
+.release.env

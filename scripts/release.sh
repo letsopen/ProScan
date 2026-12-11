@@ -20,6 +20,14 @@ set -euo pipefail
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT_DIR"
 
+# 若存在 .release.env（已在 .gitignore 中），自动读取本地凭据
+if [ -f "$ROOT_DIR/.release.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT_DIR/.release.env"
+  set +a
+fi
+
 GRADLE_FILE="app/build.gradle"
 VERSION_NAME=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -1)
 VERSION_CODE=$(sed -n 's/.*versionCode \([0-9]\+\).*/\1/p' "$GRADLE_FILE" | head -1)
